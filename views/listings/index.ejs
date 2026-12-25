@@ -4,9 +4,20 @@
     <!-- <form method="GET" action="/listings/new">
         <button>Create New Listing</button>
     </form> -->
-    <ul>
-        <% for( let index = 0; index < alllisting.length; index++ ) { %>
-        <li><a href="/listings/<%=alllisting[index]._id%>"><%= alllisting[index].title %></a></li>
-        <% } %>
-    </ul>
+    <div class="row row-cols-lg-3 row-cols-md-2 row-cols-sm-1">
+<% for( let index = 0; index < alllisting.length; index++ ) { %>
+           <a href="/listings/<%= alllisting[index]._id %>" class="listing-link">
+    <div class="card col"  style="width:20rem">
+  <img src="<%=alllisting[index].image%>" class="card-img-top" alt="listing_image" style="height:20rem"/>
+<div class="card-img-overlay">See In Details</div>
+  <div class="card-body">
+   <b><p class="card-text"><%= alllisting[index].title %></b> 
+    <br>
+    <%= alllisting[index].price.toLocaleString("en-IN") %>/night
+</p>
+  </div>
+ </div>
+</a>
+ <% } %>
+    </div>
 </body>
